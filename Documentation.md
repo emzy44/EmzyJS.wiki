@@ -183,10 +183,57 @@ Emzy.params.VIEW_LIST = {
 // VIEW_DEFAULT will not be displayed because page-2 is displayed before
 Emzy.view('page-2');</pre>
 
-Displaying a view with Emzy.view() changes the URL based on the view name.
+Displaying a view with `Emzy.view()` changes the URL based on the view name.
 
 <pre>// https://my-webapp/
 				
 Emzy.view('page-1'); // https://my-webapp/page-1
 Emzy.view('page-2'); // https://my-webapp/page-2</pre>
+
+### Emzy.controller()
+
+Connects a single controller to a view. A controller is a private set of JavaScript statements that defines the behavior of the view.
+
+<pre>Emzy.params.VIEW_LIST = {
+    'page-1': {
+        view: 'page-1.html'
+    }
+};
+
+Emzy.controller('page-1', function(){
+    console.log('Hello World !');
+});
+
+Emzy.view('page-1'); // Hello World !</pre>
+
+Each call to `Emzy.view()` reloads the controller connected to the view, if there is one. It is possible to define a JavaScript file for the controller in `VIEW_LIST`
+
+<pre>Emzy.params.VIEW_LIST = {
+    'page-1': {
+        view: 'page-1.html',
+        controller: 'page-1.js'
+    }
+};</pre>
+
+It is possible to pass parameters as a second argument of `Emzy.view()`. These parameters will be directly accessible by the controller.
+
+<pre>Emzy.view('page-1', {
+    message: 'Hello World !'
+});
+
+Emzy.controller('page-1', function(args){
+    console.log(args.message); // Hello World !
+});</pre>
+
+Each controller has an `Emzy.scope` global object that can contain variables, objects, functions... This object is reset each time the controller is loaded.
+
+<pre>Emzy.controller('page-1', function(){
+    Emzy.scope.message = 'Hello World !';
+    Emzy.scope.showMessage = function(){
+        console.log(Emzy.scope.message);
+    };
+    Emzy.scope.showMessage();
+});</pre>
+
+Using `Emzy.scope` is not mandatory, but can help avoid variable scope problems.
 
