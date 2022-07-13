@@ -424,22 +424,22 @@ Emzy.params = {
 
 `REGISTRY` : object used to contain variables saved with `Emzy.write()`
 
-`TEMPLATE_BASEDIR` : chemin du répertoire parent des templates
+`TEMPLATE_BASEDIR` : path of the template files directory
 
-`TEMPLATE_LIST` : liste des templates
+`TEMPLATE_LIST` : list of all the templates
 
-`VIEW_CURRENT` : nom de la vue courante
+`VIEW_CURRENT` : name of the current view
 
-`VIEW_BASEDIR` : chemin du répertoire parent des vues
+`VIEW_BASEDIR` : path of the view files directory
 
-`VIEW_ELEMENT` : sélecteur HTML du conteneur des vues
+`VIEW_ELEMENT` : identifier for the HTML views container
 
-`VIEW_LIST` : liste des vues
+`VIEW_LIST` : list of all the views
 
-`VIEW_DEFAULT` : vue à afficher par défaut
+`VIEW_DEFAULT` : the view to display by default
 
-SEARCH_DELAY : nombre de millisecondes avant de démarrer une recherche avec Emzy.search()
+`SEARCH_DELAY` : number of milliseconds before starting a search with `Emzy.search()`
 
-LOADING : comportements liés au chargement avec Emzy.loading()
+`LOADING` : loading behaviors with `Emzy.loading()`
 
-URL_PARAMS : objet servant à contenir les paramêtres d'URL récupérés avec Emzy.getURLParameters()
+`URL_PARAMS` : object used to contain URL parameters retrieved with `Emzy.getURLParameters()`
