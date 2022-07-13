@@ -32,15 +32,12 @@ Just include emzy.js in an HTML page.
 
 Saves a variable. Useful for transmitting information between different scripts.
 
-<pre>// save a string
-Emzy.write('message', 'Hello World !');
+<pre>Emzy.write('message', 'Hello World !');
 		
-// save an object
 Emzy.write('messageObject', {
     message: 'Hello World !'
 });
 		
-// save a function
 Emzy.write('messageFunction', function(){
     console.log('Hello World !');
 });</pre>
@@ -73,8 +70,7 @@ Retrieves the contents of a pre-loaded template. The definition of a template ha
 
 Templates defined in `TEMPLATE_LIST` are pre-loaded when `Emzy` is initialized.
 
-<pre>// defining a template
-Emzy.params.TEMPLATE_LIST = {
+<pre>Emzy.params.TEMPLATE_LIST = {
     'myTemplate': {
         path: 'my-template.html'
     }
@@ -122,12 +118,10 @@ console.log(myTemplate);
 //     <‍p>Hello John Doe !<‍/p>
 // <‍/div></pre>
 
-The TEMPLATE_BASEDIR parameter allows you to specify a particular directory containing the template files.
+The `TEMPLATE_BASEDIR` parameter allows you to specify a particular directory containing the template files.
 
-<pre>// directory containing the template files
-Emzy.params.TEMPLATE_BASEDIR = 'src/templates/';
+<pre>Emzy.params.TEMPLATE_BASEDIR = 'src/templates/';
 
-// defining several templates
 Emzy.params.TEMPLATE_LIST = {
     'myTemplate': {
         path: 'my-template.html' // src/templates/my-template.html
