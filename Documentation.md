@@ -66,7 +66,7 @@ console.log(Emzy.read('message')); // undefined</pre>
 
 ### Emzy.template()
 
-Retrieves the contents of a pre-loaded template. The definition of a template has to be done with the parameter `TEMPLATE_LIST`
+Retrieves the contents of a pre-loaded template. The definition of a template has to be done with the `TEMPLATE_LIST` parameter.
 
 Templates defined in `TEMPLATE_LIST` are pre-loaded when `Emzy` is initialized.
 
@@ -131,8 +131,62 @@ Emzy.params.TEMPLATE_LIST = {
     }
 };</pre>
 
+### Emzy.view()
 
+Displays a pre-defined view as a page. The definition of a view is done with the `VIEW_LIST` parameter.
 
-## Parameters
+<pre>Emzy.params.VIEW_LIST = {
+    'page-1': {
+        view: 'page-1.html'
+    }
+};
 
-Parameters
+Emzy.view('page-1');</pre>
+
+When a view is displayed, the contents of its view file are injected into an HTML element. The identifier for this element is specified in the `VIEW_ELEMENT` parameter.
+
+<pre>// VIEW_ELEMENT is 'body' by default
+console.log(Emzy.params.VIEW_ELEMENT);
+
+Emzy.params.VIEW_ELEMENT = '#main-wrapper';
+
+Emzy.params.VIEW_LIST = {
+    'page-1': {
+        view: 'page-1.html'
+    }
+};
+
+// inject page-1.html into #main-wrapper
+Emzy.view('page-1');</pre>
+
+An HTML identifier can also be specified directly when calling `Emzy.view()`
+
+<pre>Emzy.view('page-1', null, '#main-wrapper');</pre>
+
+_The second "null" argument refers to the parameters sent to the view controller. This will be explained in the next section._
+
+As the `VIEW_LIST` grows, the `VIEW_BASEDIR` and `VIEW_DEFAULT` parameters become interesting.
+
+<pre>Emzy.params.VIEW_DEFAULT = 'page-1';
+
+Emzy.params.VIEW_BASEDIR = 'src/pages/';
+
+Emzy.params.VIEW_LIST = {
+    'page-1': {
+        view: 'page-1.html' // src/pages/page-1.html
+    },
+    'page-2': {
+        view: 'page-2.html' // src/pages/page-2.html
+    },
+};
+
+// VIEW_DEFAULT will not be displayed because page-2 is displayed before
+Emzy.view('page-2');</pre>
+
+Displaying a view with Emzy.view() changes the URL based on the view name.
+
+<pre>// https://my-webapp/
+				
+Emzy.view('page-1'); // https://my-webapp/page-1
+Emzy.view('page-2'); // https://my-webapp/page-2</pre>
+
