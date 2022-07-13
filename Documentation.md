@@ -237,3 +237,125 @@ Each controller has an `Emzy.scope` global object that can contain variables, ob
 
 Using `Emzy.scope` is not mandatory, but can help avoid variable scope problems.
 
+### Emzy.refresh()
+
+Reloads the current view and its controller.
+
+<pre>Emzy.controller('page-1', function(){
+    var time = new Date().toLocaleTimeString();
+    console.log(time);
+});
+
+Emzy.view('page-1'); // 10:00:00
+
+setTimeout(function(){
+    Emzy.refresh(); // 10:00:05
+},5000);</pre>
+
+### Emzy.get()
+
+Retrieves data from a known source. Let's take the example of a text file : data.txt
+
+`Some textual data`
+
+It is possible with `Emzy.get()` to retrieve this data.
+
+<pre>Emzy.get('data.txt', function(response){
+    console.log(response); // Some textual data
+});</pre>
+
+The best way to transmit data to `Emzy` is to provide it with JSON.
+
+<pre>{
+    "message": "Hello World !"
+}</pre>
+
+`Emzy` detects if the data is in JSON format and converts it into an object.
+
+<pre>Emzy.get('data.txt', function(response){
+    console.log(response.message); // Hello World !
+});</pre>
+
+### Emzy.post()
+
+Sends data in JSON format to a known destination.
+
+<pre>var postData = {
+    message: 'Hello World !'
+};
+
+Emzy.post('file.php', postData, function(response){
+    console.log(response); // a possible response from the PHP file
+});</pre>
+
+### Emzy.search()
+
+Looks for a string in a list of HTML elements. Let's take the example of this list :
+
+<pre><‍ul id="fruits">
+    <‍li>Apple<‍/li>
+    <‍li>Strawberry<‍/li>
+    <‍li>Banana<‍/li>
+    <‍li>Apricot<‍/li>
+<‍/ul></pre>
+
+It is possible to display only child elements corresponding to a search string with `Emzy.search()`
+
+<pre>Emzy.search('Banana', '#fruits');</pre>
+
+Only `<li>Banana</li>` will remain visible. The other elements, not corresponding to the search string, will be hidden.
+
+The search starts only after a wait time, specified by the `SEARCH_DELAY` parameter, in milliseconds (500 by default). This allows `Emzy` to wait for the completion of the entry before starting the search.
+
+### Emzy.loading()
+
+Starts or stops a load-related behavior, pre-defined in the `LOADING` parameter
+
+<pre>Emzy.params.LOADING = {
+    'true': function(){
+        console.log('Loading started');
+    },
+    'false': function(){
+        console.log('Loading stopped');
+    }
+};
+
+Emzy.loading(true); // Loading started
+
+setTimeout(function(){
+    Emzy.loading(false); // Loading stopped
+},2000);</pre>
+
+### Emzy.remove()
+
+Deletes an HTML element and all its child elements.
+
+<pre>var element = document.getElementById('myElement');
+
+Emzy.remove(element);
+
+// or with the identifier
+Emzy.remove('#myElement');</pre>
+
+### Emzy.getURLParameters()
+
+Retrieves all parameters from the URL.
+
+<pre>// https://my-webapp/?message=Hello_World
+
+var params = Emzy.getURLParameters();
+
+console.log(params.message); // Hello_World</pre>
+
+This function is called automatically each time `Emzy` is initialized.
+
+### Emzy.getURLParameter()
+
+Retrieves a particular URL parameter.
+
+<pre>// https://my-webapp/?message=Hello_World
+
+var message = Emzy.getURLParameter('message');
+
+console.log(message); // Hello_World</pre>
+
