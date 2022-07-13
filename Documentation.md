@@ -1,8 +1,4 @@
-# EmzyJS : Documentation
-
 This is the documentation for EmzyJS v1.
-
-[Introduction](#introduction) | [Installation](#installation) | [Functions](#functions)  |  [Parameters](#parameters)
 
 ## Introduction
 
@@ -32,21 +28,19 @@ Just include emzy.js in an HTML page.
 
 ## Functions
 
-[write()](#write) | [read()](#read) | [erase()](#erase) | [template()](#template) | [view()](#view) | [controller()](#controller) | [refresh()](#refresh) | [get()](#get) | [post()](#post) | [search()](#search) | [loading()](#loading) | [remove()](#remove) | [getURLParameters()](#getURLParameters) | [getURLParameter()](#getURLParameter) | [isElement()](#isElement) | [isArray()](#isArray) | [isObject()](#isObject) | [isEmpty()](#isEmpty)
-
 ### Emzy.write()
 
 Saves a variable. Useful for transmitting information between different scripts.
 
-<pre>// enregistrer un string
+<pre>// save a string
 Emzy.write('message', 'Hello World !');
 		
-// enregistrer un objet
+// save an object
 Emzy.write('messageObject', {
     message: 'Hello World !'
 });
 		
-// enregistrer une fonction
+// save a function
 Emzy.write('messageFunction', function(){
     console.log('Hello World !');
 });</pre>
