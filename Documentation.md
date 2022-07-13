@@ -359,3 +359,87 @@ var message = Emzy.getURLParameter('message');
 
 console.log(message); // Hello_World</pre>
 
+### Emzy.isElement()
+
+Checks whether a variable refers to an HTML element.
+
+<pre>var element = document.getElementById('myElement');
+var string = 'Hello World !';
+
+console.log(Emzy.isElement(element)); // true
+console.log(Emzy.isElement(string)); // false</pre>
+
+### Emzy.isArray()
+
+Checks whether a variable refers to an Array.
+
+<pre>var array = ['Hello', 'World', '!'];
+var object = {'message': 'Hello World !'};
+var string = 'Hello World !';
+
+console.log(Emzy.isArray(array)); // true
+console.log(Emzy.isArray(object)); // false
+console.log(Emzy.isArray(string)); // false</pre>
+
+### Emzy.isObject()
+
+Checks whether a variable refers to an Object.
+
+<pre>var array = ['Hello', 'World', '!'];
+var object = {'message': 'Hello World !'};
+var string = 'Hello World !';
+
+console.log(Emzy.isObject(array)); // true : an Array is an object
+console.log(Emzy.isObject(object)); // true
+console.log(Emzy.isObject(string)); // false</pre>
+
+### Emzy.isEmpty()
+
+Checks whether a variable is empty, or refers to an empty object.
+
+<pre>console.log(Emzy.isEmpty([])); // true
+console.log(Emzy.isEmpty({})); // true
+console.log(Emzy.isEmpty('')); // true
+console.log(Emzy.isEmpty(undefined)); // true
+console.log(Emzy.isEmpty(null)); // true</pre>
+
+## Parameters
+
+`Emzy` has parameters to ensure its operation.
+
+<pre>// default values
+Emzy.params = {
+    REGISTRY: {},
+    TEMPLATE_BASEDIR: '',
+    TEMPLATE_LIST: {},
+    VIEW_CURRENT: null,
+    VIEW_BASEDIR: '',
+    VIEW_ELEMENT: 'body',
+    VIEW_LIST: {},
+    VIEW_DEFAULT: '',
+    SEARCH_DELAY: 500,
+    LOADING: null,
+    URL_PARAMS: {}
+};</pre>
+
+`REGISTRY` : object used to contain variables saved with `Emzy.write()`
+
+`TEMPLATE_BASEDIR` : chemin du répertoire parent des templates
+
+`TEMPLATE_LIST` : liste des templates
+
+`VIEW_CURRENT` : nom de la vue courante
+
+`VIEW_BASEDIR` : chemin du répertoire parent des vues
+
+`VIEW_ELEMENT` : sélecteur HTML du conteneur des vues
+
+`VIEW_LIST` : liste des vues
+
+`VIEW_DEFAULT` : vue à afficher par défaut
+
+SEARCH_DELAY : nombre de millisecondes avant de démarrer une recherche avec Emzy.search()
+
+LOADING : comportements liés au chargement avec Emzy.loading()
+
+URL_PARAMS : objet servant à contenir les paramêtres d'URL récupérés avec Emzy.getURLParameters()
