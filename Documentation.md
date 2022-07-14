@@ -24,7 +24,7 @@ Just include `emzy.js` in an HTML page.
     <‍/script>
 <‍/html></pre>
 
-`Emzy` is a global object, it can therefore be used in all other scripts included after `emzy.js`.
+`Emzy` is a global object, it can therefore be used in all other scripts included after `emzy.js`
 
 ## Functions
 
@@ -79,7 +79,7 @@ Templates defined in `TEMPLATE_LIST` are pre-loaded when `Emzy` is initialized.
 // retrieving HTML content from myTemplate
 var myTemplate = Emzy.template('myTemplate');</pre>
 
-A template simply consists of reusable HTML content. However, it is possible to insert data dynamically. Let's take the example of my-template.html :
+A template simply consists of reusable HTML content. However, it is possible to insert data dynamically. Let's take the example of `my-template.html` :
 
 <pre><‍div id="message">
     <‍p>Hello {{ message }} !<‍/p>
@@ -97,7 +97,7 @@ console.log(myTemplate);
 //     <‍p>Hello World !<‍/p>
 // <‍/div></pre>
 
-Objects can also be inserted. Let's edit my-template.html :
+Objects can also be inserted. Let's edit `my-template.html` :
 
 <pre><‍div id="message">
     <‍p>Hello {{ user.firstName }} {{ user.lastName }} !<‍/p>
@@ -254,7 +254,7 @@ setTimeout(function(){
 
 ### Emzy.get()
 
-Retrieves data from a known source. Let's take the example of a text file : data.txt
+Retrieves data from a known source. Let's take the example of a text file `data.txt` :
 
 `Some textual data`
 
@@ -309,7 +309,7 @@ The search starts only after a wait time, specified by the `SEARCH_DELAY` parame
 
 ### Emzy.loading()
 
-Starts or stops a load-related behavior, pre-defined in the `LOADING` parameter
+Starts or stops a load-related behavior, pre-defined in the `LOADING` parameter.
 
 <pre>Emzy.params.LOADING = {
     'true': function(){
