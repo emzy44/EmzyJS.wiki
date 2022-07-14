@@ -10,7 +10,7 @@ This library does not work on Internet Explorer 10 and below.
 
 ## Installation
 
-Just include emzy.js in an HTML page.
+Just include `emzy.js` in an HTML page.
 
 <pre><‍html>
     <‍head>
@@ -24,7 +24,7 @@ Just include emzy.js in an HTML page.
     <‍/script>
 <‍/html></pre>
 
-`Emzy` is a global object, it can therefore be used in all other scripts included after emzy.js.
+`Emzy` is a global object, it can therefore be used in all other scripts included after `emzy.js`
 
 ## Functions
 
